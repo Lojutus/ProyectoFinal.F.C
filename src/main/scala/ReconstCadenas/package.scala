@@ -30,7 +30,7 @@ package object ReconstCadenas {
     }
     buscar(all)
   }
-  /*
+  
   def reconstruirCadenaMejorado( n:Int , o:Oraculo):Seq[Char]={
 
     def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
@@ -40,17 +40,23 @@ package object ReconstCadenas {
           if o(x)
         } yield x
         case _ =>
-          for{
+          val sobrevivientes: Seq[Seq[Char]] = for{
             x<-candidatos
             if o(x)
-          } yield 
+          } yield x
+          val sobrevivientes2: Seq[Seq[Char]] = for{
+            w <- sobrevivientes
+            d <- alfabeto
+          } yield w :+ d 
+          construccion(n1+1 , sobrevivientes2)
       }
 
     }
-    construccion(0, Seq[alfabeto])
+    
+    construccion(0, Seq(Seq.empty[Char])).head
 
   }
-  
+  /*
   def reconstruirCadenaTurbo( n:Int , o:Oraculo):Seq[Char]={
 
   }
