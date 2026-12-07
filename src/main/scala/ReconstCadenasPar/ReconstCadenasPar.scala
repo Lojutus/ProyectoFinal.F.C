@@ -4,7 +4,8 @@ import main.scala.Oraculo.*
 
 import scala.:+
 import scala.annotation.tailrec
-
+import main.scala.common.*
+import scala.collection.parallel.CollectionConverters.*
 package object ReconstCadenasPar {
   def todasSubcadenas( n:Int , seq: Seq[Char]):  Seq[Seq[Char]]= {
     n match {
@@ -39,20 +40,31 @@ package object ReconstCadenasPar {
 
   }
 
-  def reconstruirCadenaIngenuo( n:Int , o:Oraculo):Seq[Char]={
+  def reconstruirCadenaIngenuoPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
     val all = todasSubcadenas(n , alfabeto)
-    @tailrec
-    def buscar(y :Seq[Seq[Char]]): Seq[Char] = {
-      y match
-      {
-        case Seq() => Seq()
-        case x +: xs => if (o(x)) x else buscar(xs)
+    
+    def buscar(y :Seq[Seq[Char]], umbral1:Int): Seq[Char] = {
+      if (y.length <= umbral)
+        val resultado = y.par.find( o)
+        resultado match {
+          case Some(resultado) => resultado      // encontró algo: devuélvelo
+          case None    => Seq()  // no encontró nada
+        }
+      else {
+        val (a, b) = y.splitAt(y.length / 2)
+        val (sa, sb) = common.parallel(buscar(a, umbral), buscar(b, umbral))
+        if sa.nonEmpty then sa
+        else{
+          sb
+        }
       }
+      
     }
-    buscar(all)
+    
+    buscar(all, umbral)
   }
 
-  def reconstruirCadenaMejorado( n:Int , o:Oraculo):Seq[Char]={
+  def reconstruirCadenaMejoradoPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
 
     def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
       n1 match {
@@ -78,7 +90,7 @@ package object ReconstCadenasPar {
 
   }
 
-  def reconstruirCadenaTurbo( n:Int , o:Oraculo):Seq[Char]={
+  def reconstruirCadenaTurboPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
 
     def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
       n1 match {
@@ -103,7 +115,7 @@ package object ReconstCadenasPar {
     construccion(1,alfabeto.map(c => Seq(c))).head
   }
 
-  def reconstruirCadenaTurboMejorada(n: Int, o: Oraculo): Seq[Char] = {
+  def reconstruirCadenaTurboMejoradaPar(umbral:Int)(n: Int, o: Oraculo): Seq[Char] = {
         def construccion(n1: Int, candidatos: Seq[Seq[Char]]): Seq[Seq[Char]] = {
           n1 match {
             case k if k == n => for {

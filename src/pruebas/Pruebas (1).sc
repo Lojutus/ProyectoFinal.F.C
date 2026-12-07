@@ -1,5 +1,5 @@
 import scala.util.Random
-
+import main.scala.ReconstCadenas.*
 val random = new Random()
 
 def secAlAzar(long:Int, s:Seq[Char]): Seq[Char] = {
