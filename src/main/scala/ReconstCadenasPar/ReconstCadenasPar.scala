@@ -5,6 +5,7 @@ import main.scala.Oraculo.*
 import scala.:+
 import scala.annotation.tailrec
 import main.scala.common.*
+import ArbolSufijos.*
 import scala.collection.parallel.CollectionConverters.*
 package object ReconstCadenasPar {
   def todasSubcadenas( n:Int , seq: Seq[Char]):  Seq[Seq[Char]]= {
@@ -136,8 +137,40 @@ package object ReconstCadenasPar {
         construccion(1, alfabeto.map(c => Seq(c))).head
 
   }
-/*
-  def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
+  def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+    // sc: subcadenas de longitud k que el oráculo ya validó
+    @tailrec
+    def construccion(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      if (k >= n) sc.headOption.getOrElse(Seq.empty[Char])
+      else {
+        // el trie es inmutable, así que se comparte sin problema entre tareas
+        val trie = arbolDeSufijos(sc)
 
-  }*/
+        def combinar(s1: Seq[Char]): Seq[Seq[Char]] =
+          for {
+            s2 <- sc
+            w = s1 ++ s2
+            if w.sliding(k).forall(v => pertenece(v, trie))
+          } yield w
+
+        // filtro con el árbol de sufijos: en paralelo sólo si hay suficiente trabajo
+        val candidatos: Seq[Seq[Char]] =
+          if (sc.length * sc.length > umbral) sc.par.flatMap(combinar).seq
+          else sc.flatMap(combinar)
+
+        // las consultas al oráculo (lentas) son lo que más se beneficia del paralelismo
+        val validos: Seq[Seq[Char]] =
+          if (candidatos.length > umbral) candidatos.par.filter(o).seq
+          else candidatos.filter(o)
+
+        construccion(2 * k, validos)
+      }
+    }
+
+    if (n <= 0) Seq.empty[Char]
+    else {
+      val letras = alfabeto.map(c => Seq(c))
+      construccion(1, if (letras.length > umbral) letras.par.filter(o).seq else letras.filter(o))
+    }
+  }
 }

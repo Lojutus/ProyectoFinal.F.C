@@ -1,5 +1,6 @@
 package main.scala
 import Oraculo.*
+import ArbolSufijos.*
 
 import scala.:+
 import scala.annotation.tailrec
@@ -123,8 +124,25 @@ package object ReconstCadenas {
         construccion(1, alfabeto.map(c => Seq(c))).head
 
   }
-/*
   def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
+    // sc: subcadenas de longitud k que el oráculo ya validó
+    @tailrec
+    def construccion(k: Int, sc: Seq[Seq[Char]]): Seq[Char] = {
+      if (k >= n) sc.headOption.getOrElse(Seq.empty[Char])
+      else {
+        val trie = arbolDeSufijos(sc)
+        val candidatos: Seq[Seq[Char]] = for {
+          s1 <- sc
+          s2 <- sc
+          w = s1 ++ s2
+          if w.sliding(k).forall(v => pertenece(v, trie))
+        } yield w
+        // el oráculo sólo se consulta para los que sobrevivieron al filtro del árbol
+        construccion(2 * k, candidatos.filter(o))
+      }
+    }
 
-  }*/
+    if (n <= 0) Seq.empty[Char]
+    else construccion(1, alfabeto.map(c => Seq(c)).filter(o))
+  }
 }
