@@ -1,8 +1,7 @@
 package main.scala
 import Oraculo._
-import ArbolSufijos.*
+import ArbolSufijos._
 
-import scala.:+
 import scala.annotation.tailrec
 
 package object ReconstCadenas {
@@ -190,13 +189,18 @@ package object ReconstCadenas {
 
   }
   /* NOMBRE: reconstruirCadenaTurboAcelerada
-    recursión:
-    pattern matching:
-    mecanismos de encapsulación:
-    funciones de orden superior:
-    iteradores:
-    colecciones:
-    expresiones For:
+    Reconstruye una cadena de longitud n duplicando subcadenas ya validadas.
+    Antes de consultar al oráculo por cada concatenación, usa un árbol de sufijos
+    para descartar las que contienen ventanas de longitud k que no aparecen en
+    las subcadenas conocidas. Para completar la reconstrucción, n debe ser una
+    potencia de dos.
+    recursión: Sí, construcción es recursiva de cola (anotada con @tailrec)
+    pattern matching: No
+    mecanismos de encapsulación: Sí, construcción es una función local
+    funciones de orden superior: Sí (map, filter, forall y el oráculo)
+    iteradores: No explícitamente en esta función
+    colecciones: Sí (Seq[Seq[Char]] y el árbol de sufijos)
+    expresiones For: Sí, para generar las concatenaciones candidatas
    */
 
   def reconstruirCadenaTurboAcelerada(n: Int, o: Oraculo): Seq[Char] = {
