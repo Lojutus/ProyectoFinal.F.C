@@ -7,9 +7,8 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="C:\Users\ichic\Documents\Manuel\Scala\ProyectoFinal.F.C" />
-            <option value="C:\Users\ichic\Documents\Manuel\Scala\ProyectoFinal.F.C\extras\bench" />
-            <option value="C:\Users\ichic\Documents\Manuel\Scala\ProyectoFinal.F.C\project" />
+            <option value="C:\Users\lojutus\IdeaProjects\proyectoFinal" />
+            <option value="C:\Users\lojutus\IdeaProjects\proyectoFinal\project" />
           </set>
         </option>
         <option name="sbtVersion" value="1.11.5" />

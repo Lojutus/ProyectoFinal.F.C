@@ -3,11 +3,14 @@
 import main.scala.ReconstCadenas.*
 import main.scala.ReconstCadenasPar.*
 import main.scala.Oraculo.*
-import org.scalameter._
+import org.scalameter.*
+
+import scala.util.Random
 
 val rnd = new scala.util.Random(67) // semilla six - seven
-
-def cadenaAleatoria(n1: Int): Seq[Char] = Seq.fill(n1)(alfabeto(rnd.nextInt(alfabeto.length)))
+val rnd1 = new scala.util.Random(69)
+val rnd2 = new scala.util.Random(666)
+def cadenaAleatoria(n1: Int , semilla:Random): Seq[Char] = Seq.fill(n1)(alfabeto(semilla.nextInt(alfabeto.length)))
 def crearMegaOraculo(n:Int, s:Seq[Char]): Oraculo = {
  
   val ultimaSeq: Seq[Char] =  s
@@ -15,9 +18,15 @@ def crearMegaOraculo(n:Int, s:Seq[Char]): Oraculo = {
 }
 
 val longitud: Int = 4
-val string: Seq[Char] = cadenaAleatoria(longitud)
+
+val string: Seq[Char] = cadenaAleatoria(longitud, rnd)
 val o:Oraculo = crearMegaOraculo(longitud, string)
 
+val string1: Seq[Char] = cadenaAleatoria(longitud, rnd1)
+val o1:Oraculo = crearMegaOraculo(longitud, string)
+
+val string2: Seq[Char] = cadenaAleatoria(longitud, rnd2)
+val o2:Oraculo = crearMegaOraculo(longitud, string)
 
 def medir(bloque: => Any): Double = {
   val tiempo =
@@ -32,19 +41,26 @@ def medir(bloque: => Any): Double = {
   }
   tiempo.value
 }
+def comparacion(uno:Double , dos:Double): String = {
+    "la diferencia fue de: "+ (uno - dos)
+}
 
-
+/*
 medir(reconstruirCadenaIngenuo(longitud, o))
 medir(reconstruirCadenaMejorado(longitud ,o))
 medir(reconstruirCadenaTurbo(longitud, o))
 medir(reconstruirCadenaTurboMejorada (longitud ,o))
 
 // paralelas
-medir(reconstruirCadenaIngenuoPar(20)(longitud, o))
+medir(reconstruirCadenaIngenuoPar(20)(longitud, o ))
 
-/*
-todasSubcadenas(2, Seq('a', 'b' , 'c'))
-reconstruirCadenaIngenuo(4, o)
-reconstruirCadenaMejorado(4 , o)
-reconstruirCadenaTurbo(4, o)
-reconstruirCadenaTurboMejorada (4 ,o) */
+
+
+ */
+//Comparacion
+//INGENUO:
+comparacion(medir(reconstruirCadenaIngenuo(longitud, o)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o )))
+comparacion(medir(reconstruirCadenaIngenuo(longitud, o1)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o1 )))
+comparacion(medir(reconstruirCadenaIngenuo(longitud, o2)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o2 )))
+
+

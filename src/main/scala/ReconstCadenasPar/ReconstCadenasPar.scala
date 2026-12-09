@@ -40,6 +40,20 @@ package object ReconstCadenasPar {
 
 
   }
+   /* NOMBRE: reconstruirCadenaIngenuo
+  Esta función arma todas las posibles combinaciones que pueden construirse de tamaño n y le pregunta una a una al oráculo si
+  son la cadena buscada.
+  PARALELIZACIÓN: Se usó paralelismo de tareas y datos.
+      paralelismo de datos: (val resultado = y.par.find(o) o val (a, b) = y.splitAt(y.length / 2)); aquí se hace una búsqueda de forma paralela del elemento que cumpla la regla del oráculo.
+      paralelismo de tareas: (val (sa, sb) = common.parallel(buscar(a, umbral), buscar(b, umbral))). Cuando el conjunto de datos es muy grande, se parte en mitades hasta que sea lo suficientemente pequeño para realizar la búsqueda.
+    recursión: Sí (buscar)
+    pattern matching: Sí (y match)
+    mecanismos de encapsulación: Sí (tiene una función interna buscar)
+    funciones de orden superior: Sí (.find(o); .parallel)
+    iteradores: No
+    colecciones: Sí (Seq[Seq[Char]])
+    expresiones For: No
+   */
 
   def reconstruirCadenaIngenuoPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
     val all = todasSubcadenas(n , alfabeto)

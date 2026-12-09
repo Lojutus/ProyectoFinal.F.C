@@ -2,6 +2,6 @@
 <project version="4">
   <component name="ScalaCompilerConfiguration">
     <option name="separateProdTestSources" value="true" />
-    <profile name="sbt 1" modules="ProyectoFinal.F.C,ProyectoFinal.F.C.bench,ProyectoFinal.F.C.bench.main,ProyectoFinal.F.C.bench.test,ProyectoFinal.F.C.main,ProyectoFinal.F.C.test,proyectofinal-f-c_2536,proyectofinal-f-c_2536.main,proyectofinal-f-c_2536.test" />
+    <profile name="sbt 1" modules="ProyectoFinal.F.C,ProyectoFinal.F.C.bench,ProyectoFinal.F.C.bench.main,ProyectoFinal.F.C.bench.test,ProyectoFinal.F.C.main,ProyectoFinal.F.C.test,proyectofinal,proyectofinal-f-c_2536,proyectofinal-f-c_2536.main,proyectofinal-f-c_2536.test,proyectofinal.main,proyectofinal.test" />
   </component>
 </project>
