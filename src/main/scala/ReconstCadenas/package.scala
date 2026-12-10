@@ -28,7 +28,7 @@ package object ReconstCadenas {
     }
 
   }
-  
+
   /* NOMBRE: filtrar
     En base a unas subcadenas suministradas, se encarga de combinarlas. Después de la combinación, verifica que la combinación
     contenga únicamente subcadenas que fueron suministradas antes sobre la ventana central.
@@ -47,8 +47,8 @@ package object ReconstCadenas {
           x1 <- sc
           x2 <- sc
         } yield x1 ++ x2 // juntamos cada elemento entre sí
-        sobrevivientes //   Con k = 1 no hay ventana central que revisar 
-        case _ =>
+        sobrevivientes //   Con k = 1 no hay ventana central que revisar
+      case _ =>
         val sobrevivientes: Seq[Seq[Char]] = for {
           x1 <- sc
           x2 <- sc
@@ -58,17 +58,17 @@ package object ReconstCadenas {
 
     }
 
-  /* NOMBRE: reconstruirCadenaIngenuo
-  Esta función arma todas las posibles combinaciones que pueden construirse de tamaño n y le pregunta una a una al oráculo si
-  son la cadena buscada. Se detiene si la encuentra.
-    recursión: Sí (buscar)
-    pattern matching: Sí (y match)
-    mecanismos de encapsulación: Sí (tiene una función interna buscar)
-    funciones de orden superior: Si ( el oraculo )
-    iteradores: No
-    colecciones: Sí (Seq[Seq[Char]])
-    expresiones For: No
-   */
+    /* NOMBRE: reconstruirCadenaIngenuo
+    Esta función arma todas las posibles combinaciones que pueden construirse de tamaño n y le pregunta una a una al oráculo si
+    son la cadena buscada. Se detiene si la encuentra.
+      recursión: Sí (buscar)
+      pattern matching: Sí (y match)
+      mecanismos de encapsulación: Sí (tiene una función interna buscar)
+      funciones de orden superior: Si ( el oraculo )
+      iteradores: No
+      colecciones: Sí (Seq[Seq[Char]])
+      expresiones For: No
+     */
 
   }
 
@@ -120,17 +120,17 @@ package object ReconstCadenas {
     construccion(0, Seq(Seq.empty[Char])).head
 
   }
-/* NOMBRE: reconstruirCadenaTurbo
-  Aquí se sigue la idea implementando una mejora principal. Antes, las cadenas se mezclaban con los elementos del alfabeto, lo que generaba que se perdieran
-  cálculos; ahora solamente se mezclan con mas sobrevivientes que sabemos que sí son parte de la cadena final, por ende n debe de ser potencia de dos.
-    recursión: Sí
-    pattern matching: Sí (n1 match)
-    mecanismos de encapsulación: Sí (construcción)
-    funciones de orden superior: Si ( el oraculo ; alfabeto.map )
-    iteradores: No
-    colecciones: Sí (Seq[Seq[Char]])
-    expresiones For: Sí
-   */
+  /* NOMBRE: reconstruirCadenaTurbo
+    Aquí se sigue la idea implementando una mejora principal. Antes, las cadenas se mezclaban con los elementos del alfabeto, lo que generaba que se perdieran
+    cálculos; ahora solamente se mezclan con mas sobrevivientes que sabemos que sí son parte de la cadena final, por ende n debe de ser potencia de dos.
+      recursión: Sí
+      pattern matching: Sí (n1 match)
+      mecanismos de encapsulación: Sí (construcción)
+      funciones de orden superior: Si ( el oraculo ; alfabeto.map )
+      iteradores: No
+      colecciones: Sí (Seq[Seq[Char]])
+      expresiones For: Sí
+     */
   def reconstruirCadenaTurbo( n:Int , o:Oraculo):Seq[Char]={
 
     def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
@@ -168,24 +168,24 @@ package object ReconstCadenas {
    */
 
   def reconstruirCadenaTurboMejorada(n: Int, o: Oraculo): Seq[Char] = {
-        def construccion(n1: Int, candidatos: Seq[Seq[Char]]): Seq[Seq[Char]] = {
-          n1 match {
-            case k if k == n => for {
-              x <- candidatos
-              if o(x)
-            } yield x // cuando la longitud sea la esperada, aquí solo debe haber una subcadena que haya pasado el filtro
-            case _ =>
-              val sobrevivientes: Seq[Seq[Char]] = for {
-                x <- candidatos
-                if o(x) // aquí solo quedan los que el oráculo deje pasar
-              } yield x
-              val sobrevivientes2: Seq[Seq[Char]] = filtrar(sobrevivientes , n1) // ahora los sobrevivientes serán combinados Y filtrados antes de volver a llamar a la función
-              construccion(n1 + n1, sobrevivientes2)
-          }
+    def construccion(n1: Int, candidatos: Seq[Seq[Char]]): Seq[Seq[Char]] = {
+      n1 match {
+        case k if k == n => for {
+          x <- candidatos
+          if o(x)
+        } yield x // cuando la longitud sea la esperada, aquí solo debe haber una subcadena que haya pasado el filtro
+        case _ =>
+          val sobrevivientes: Seq[Seq[Char]] = for {
+            x <- candidatos
+            if o(x) // aquí solo quedan los que el oráculo deje pasar
+          } yield x
+          val sobrevivientes2: Seq[Seq[Char]] = filtrar(sobrevivientes , n1) // ahora los sobrevivientes serán combinados Y filtrados antes de volver a llamar a la función
+          construccion(n1 + n1, sobrevivientes2)
+      }
 
-        }
+    }
 
-        construccion(1, alfabeto.map(c => Seq(c))).head
+    construccion(1, alfabeto.map(c => Seq(c))).head
 
   }
   /* NOMBRE: reconstruirCadenaTurboAcelerada

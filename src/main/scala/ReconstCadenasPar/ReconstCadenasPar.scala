@@ -79,78 +79,105 @@ package object ReconstCadenasPar {
     buscar(all, umbral)
   }
 
-  def reconstruirCadenaMejoradoPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
 
-    def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
-      n1 match {
-        case k if k==n => for{
-          x<-candidatos
-          if o(x)
-        } yield x
-        case _ =>
-          val sobrevivientes: Seq[Seq[Char]] = for{
-            x<-candidatos
-            if o(x)
-          } yield x
-          val sobrevivientes2: Seq[Seq[Char]] = for{
-            w <- sobrevivientes
-            d <- alfabeto
-          } yield w :+ d
-          construccion(n1+1 , sobrevivientes2)
+  def reconstruirCadenaMejoradoPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+    def construccion(n1: Int,candidatos: Seq[Seq[Char]]): Seq[Seq[Char]] = {
+      val sobrevivientes: Seq[Seq[Char]] =
+        if (candidatos.length > umbral)
+          candidatos.par.filter(o).seq
+        else
+          candidatos.filter(o)
+      if (n1 == n) {
+        sobrevivientes
+      } else {
+        val sobrevivientes2: Seq[Seq[Char]] =
+          if (sobrevivientes.length * alfabeto.length > umbral)
+            sobrevivientes.par.flatMap { w =>
+              alfabeto.map(d => w :+ d)
+            }.seq
+          else
+            for {
+              w <- sobrevivientes
+              d <- alfabeto
+            } yield w :+ d
+
+        construccion(n1 + 1, sobrevivientes2)
       }
-
     }
 
-    construccion(0, Seq(Seq.empty[Char])).head
-
+    if (n <= 0) Seq.empty[Char]
+    else construccion(0, Seq(Seq.empty[Char])).headOption
+      .getOrElse(Seq.empty[Char])
   }
 
-  def reconstruirCadenaTurboPar(umbral:Int)( n:Int , o:Oraculo):Seq[Char]={
+  def reconstruirCadenaTurboPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
 
-    def construccion(n1:Int ,candidatos:Seq[Seq[Char]] ): Seq[Seq[Char]] = {
-      n1 match {
-        case k if k==n => for{
-          x<-candidatos
-          if o(x)
-        } yield x //cuando la longitud sea la esperada, aqui solo debe de haber una subcadena que haya pasado el filtro
-        case _ =>
-          val sobrevivientes: Seq[Seq[Char]] = for{
-            x<-candidatos
-            if o(x)
-          } yield x
-          val sobrevivientes2: Seq[Seq[Char]] = for{
-            w <- sobrevivientes
-            d <- sobrevivientes
-          } yield w ++ d
-          construccion(n1+n1 , sobrevivientes2)
+    def construccion(
+                      n1: Int,
+                      candidatos: Seq[Seq[Char]]
+                    ): Seq[Seq[Char]] = {
+
+      // Filtrar candidatos usando el oráculo
+      val sobrevivientes: Seq[Seq[Char]] =
+        if (candidatos.length > umbral)
+          candidatos.par.filter(o).seq
+        else
+          candidatos.filter(o)
+
+      if (n1 == n) {
+        sobrevivientes
+      } else {
+
+        // Concatenar cada sobreviviente con todos los demás
+        val sobrevivientes2: Seq[Seq[Char]] =
+          if (sobrevivientes.length.toLong * sobrevivientes.length > umbral)
+            sobrevivientes.par.flatMap { w =>
+              sobrevivientes.map(d => w ++ d)
+            }.seq
+          else
+            for {
+              w <- sobrevivientes
+              d <- sobrevivientes
+            } yield w ++ d
+
+        construccion(n1 * 2, sobrevivientes2)
       }
-
     }
 
-    construccion(1,alfabeto.map(c => Seq(c))).head
+    construccion(1, alfabeto.map(c => Seq(c))).head
+  }
+  def reconstruirCadenaTurboMejoradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
+
+    def construccion(
+                      n1: Int,
+                      candidatos: Seq[Seq[Char]]
+                    ): Seq[Seq[Char]] = {
+
+      val sobrevivientes: Seq[Seq[Char]] =
+        if (candidatos.length > umbral)
+          candidatos.par.filter(o).seq
+        else
+          candidatos.filter(o)
+
+      if (n1 == n) {
+        sobrevivientes
+      } else {
+
+        val sobrevivientes2: Seq[Seq[Char]] =
+          if (sobrevivientes.length > umbral)
+            sobrevivientes.par.flatMap { w =>
+              filtrar(Seq(w), n1)
+            }.seq
+          else
+            filtrar(sobrevivientes, n1)
+
+        construccion(n1 * 2, sobrevivientes2)
+      }
+    }
+
+    construccion(1, alfabeto.map(c => Seq(c))).head
   }
 
-  def reconstruirCadenaTurboMejoradaPar(umbral:Int)(n: Int, o: Oraculo): Seq[Char] = {
-        def construccion(n1: Int, candidatos: Seq[Seq[Char]]): Seq[Seq[Char]] = {
-          n1 match {
-            case k if k == n => for {
-              x <- candidatos
-              if o(x)
-            } yield x //cuando la longitud sea la esperada, aqui solo debe de haber una subcadena que haya pasado el filtro
-            case _ =>
-              val sobrevivientes: Seq[Seq[Char]] = for {
-                x <- candidatos
-                if o(x)
-              } yield x
-              val sobrevivientes2: Seq[Seq[Char]] = filtrar(sobrevivientes , n1)
-              construccion(n1 + n1, sobrevivientes2)
-          }
-
-        }
-
-        construccion(1, alfabeto.map(c => Seq(c))).head
-
-  }
   def reconstruirCadenaTurboAceleradaPar(umbral: Int)(n: Int, o: Oraculo): Seq[Char] = {
     // sc: subcadenas de longitud k que el oráculo ya validó
     @tailrec
