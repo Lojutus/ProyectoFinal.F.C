@@ -1,5 +1,3 @@
-
-
 import main.scala.ReconstCadenas.*
 import main.scala.ReconstCadenasPar.*
 import main.scala.Oraculo.*
@@ -49,7 +47,7 @@ def comparacion(uno:Double , dos:Double): String = {
 medir(reconstruirCadenaIngenuo(longitud, o))
 medir(reconstruirCadenaMejorado(longitud ,o))
 medir(reconstruirCadenaTurbo(longitud, o))
-medir(reconstruirCadenaTurboMejorada (longitud ,o))
+medir(reconstruirCadenaTurboMejorada (longitud, o))
 
 // paralelas
 medir(reconstruirCadenaIngenuoPar(20)(longitud, o ))
@@ -62,5 +60,25 @@ medir(reconstruirCadenaIngenuoPar(20)(longitud, o ))
 comparacion(medir(reconstruirCadenaIngenuo(longitud, o)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o )))
 comparacion(medir(reconstruirCadenaIngenuo(longitud, o1)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o1 )))
 comparacion(medir(reconstruirCadenaIngenuo(longitud, o2)), medir(reconstruirCadenaIngenuoPar(20)(longitud, o2 )))
+
+//MEJORADO:
+comparacion(medir(reconstruirCadenaMejorado(longitud, o)), medir(reconstruirCadenaMejoradoPar(20)(longitud, o)))
+comparacion(medir(reconstruirCadenaMejorado(longitud, o1)), medir(reconstruirCadenaMejoradoPar(20)(longitud, o1)))
+comparacion(medir(reconstruirCadenaMejorado(longitud, o2)), medir(reconstruirCadenaMejoradoPar(20)(longitud, o2)))
+
+//TURBO:
+comparacion(medir(reconstruirCadenaTurbo(longitud, o)), medir(reconstruirCadenaTurboPar(20)(longitud, o)))
+comparacion(medir(reconstruirCadenaTurbo(longitud, o1)), medir(reconstruirCadenaTurboPar(20)(longitud, o1)))
+comparacion(medir(reconstruirCadenaTurbo(longitud, o2)), medir(reconstruirCadenaTurboPar(20)(longitud, o2)))
+
+//TURBO MEJORADO:
+comparacion(medir(reconstruirCadenaTurboMejorada(longitud, o)), medir(reconstruirCadenaTurboMejoradaPar(20)(longitud, o)))
+comparacion(medir(reconstruirCadenaTurboMejorada(longitud, o1)), medir(reconstruirCadenaTurboMejoradaPar(20)(longitud, o1)))
+comparacion(medir(reconstruirCadenaTurboMejorada(longitud, o2)), medir(reconstruirCadenaTurboMejoradaPar(20)(longitud, o2)))
+
+//TURBO ACELERADO:
+comparacion(medir(reconstruirCadenaTurboAcelerada(longitud, o)), medir(reconstruirCadenaTurboAceleradaPar(20)(longitud, o)))
+comparacion(medir(reconstruirCadenaTurboAcelerada(longitud, o1)), medir(reconstruirCadenaTurboAceleradaPar(20)(longitud, o1)))
+comparacion(medir(reconstruirCadenaTurboAcelerada(longitud, o2)), medir(reconstruirCadenaTurboAceleradaPar(20)(longitud, o2)))
 
 
