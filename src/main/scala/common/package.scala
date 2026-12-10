@@ -1,6 +1,6 @@
 package main.scala.common
 
-import java.util.concurrent.*
+import java.util.concurrent._
 import scala.util.DynamicVariable
 
 package object common {
