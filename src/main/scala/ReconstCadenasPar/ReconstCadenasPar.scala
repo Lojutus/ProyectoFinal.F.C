@@ -1,12 +1,12 @@
 package main.scala
 
-import main.scala.Oraculo.*
-
+import main.scala.Oraculo._
 import scala.:+
 import scala.annotation.tailrec
-import main.scala.common.*
-import ArbolSufijos.*
-import scala.collection.parallel.CollectionConverters.*
+import main.scala.common._
+import ArbolSufijos._
+import scala.collection.parallel.CollectionConverters._
+
 package object ReconstCadenasPar {
   def todasSubcadenas( n:Int , seq: Seq[Char]):  Seq[Seq[Char]]= {
     n match {
