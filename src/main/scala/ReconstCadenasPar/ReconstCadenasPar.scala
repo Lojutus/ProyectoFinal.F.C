@@ -59,18 +59,18 @@ package object ReconstCadenasPar {
     val all = todasSubcadenas(n , alfabeto)
     
     def buscar(y :Seq[Seq[Char]], umbral1:Int): Seq[Char] = {
-      if (y.length <= umbral)
-        val resultado = y.par.find( o)
+      if (y.length <= umbral) {
+        val resultado = y.par.find(o)
         resultado match {
-          case Some(resultado) => resultado      // encontró algo: devuélvelo
-          case None    => Seq()  // no encontró nada
+          case Some(resultado) => resultado // encontró algo: devuélvelo
+          case None => Seq() // no encontró nada
         }
-      else {
+      } else {
         val (a, b) = y.splitAt(y.length / 2)
         val (sa, sb) = common.parallel(buscar(a, umbral), buscar(b, umbral))
-        if sa.nonEmpty then sa
-        else{
-          sb
+        if (sa.nonEmpty) sa
+        else {
+            sb
         }
       }
       
